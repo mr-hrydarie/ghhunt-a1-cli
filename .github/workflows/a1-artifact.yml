@@ -6,9 +6,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          echo "payload" > payload.txt
-          echo "ARTIFACT_NAME=$(printf 'a1-\033[31mRED\033[0m')" >> "$GITHUB_ENV"
+          FN=$(printf 'a1-\033[31mRED.txt')
+          printf 'payload' > "$FN"
+          printf 'artifact name test' > payload.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: ${{ env.ARTIFACT_NAME }}
-          path: payload.txt
+          name: a1-zipesc
+          path: |
+            a1-*
+            payload.txt
