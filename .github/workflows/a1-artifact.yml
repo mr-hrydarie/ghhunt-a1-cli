@@ -1,0 +1,14 @@
+name: a1-artifact
+on:
+  workflow_dispatch:
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "payload" > payload.txt
+          echo "ARTIFACT_NAME=$(printf 'a1-\033[31mRED\033[0m')" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.ARTIFACT_NAME }}
+          path: payload.txt
